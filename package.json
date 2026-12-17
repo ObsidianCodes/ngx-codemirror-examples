@@ -7,6 +7,7 @@
     "build": "pnpm -r build",
     "start:basics": "pnpm --filter basics start",
     "start:hover": "pnpm --filter hover start",
-    "start:features": "pnpm --filter features start"
+    "start:features": "pnpm --filter features start",
+    "start:playground": "pnpm --filter playground start"
   }
 }

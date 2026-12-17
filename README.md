@@ -2,9 +2,17 @@
 
 Runnable [StackBlitz](https://stackblitz.com) examples for [`@obsidiancodes/ngx-codemirror`](https://www.npmjs.com/package/@obsidiancodes/ngx-codemirror). Docs: https://ngx-codemirror.obsidiancodes.com
 
-- 3 standalone Angular apps in `examples/`, 1 route per example.
+- 4 standalone Angular apps in `examples/`, 1 route per example.
 - StackBlitz link opens the app folder, the example file, and its route.
 - Each app `package.json` = plain versions (no `workspace:`/`catalog:`) → works outside this pnpm workspace.
+
+## playground
+
+Docs landing page demo. Main route = editor only. `.github/workflows/playground.yml` deploys it on push to `main`: https://obsidiancodes.github.io/ngx-codemirror-examples/
+
+| Example | Route | Open |
+|---|---|---|
+| Playground | `/` | [StackBlitz](https://stackblitz.com/github/ObsidianCodes/ngx-codemirror-examples/tree/main/examples/playground?file=src/app/examples/playground.ts&initialpath=/) |
 
 ## basics
 
@@ -42,6 +50,10 @@ Runnable [StackBlitz](https://stackblitz.com) examples for [`@obsidiancodes/ngx-
 
 ```sh
 pnpm install
-pnpm start:basics    # or start:hover / start:features
+pnpm start:basics    # or start:hover / start:features / start:playground
 pnpm build           # all apps
 ```
+
+## After each merge to `main`
+
+StackBlitz re-imports each app on its first open, and that first page can stay on "Cloning repo". Open 1 link per app, reload if stuck.

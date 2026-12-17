@@ -6,3 +6,6 @@ allowBuilds:
   esbuild: false
   lmdb: false
   msgpackr-extract: false
+
+minimumReleaseAgeExclude:
+  - '@obsidiancodes/ngx-codemirror@0.1.0-alpha.1'

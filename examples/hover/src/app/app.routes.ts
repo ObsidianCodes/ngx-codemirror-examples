@@ -15,7 +15,8 @@ export const routes: Routes = [
   {
     path: 'hover-typed-directive',
     title: 'Hover: typed directive',
-    loadComponent: () => import('./examples/hover-typed-directive').then((m) => m.HoverTypedDirective),
+    loadComponent: () =>
+      import('./examples/hover-typed-directive').then((m) => m.HoverTypedDirective),
   },
   { path: '**', redirectTo: 'hover-word' },
 ];

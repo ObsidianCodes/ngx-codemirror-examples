@@ -15,7 +15,8 @@ export const routes: Routes = [
   {
     path: 'lint-message-template',
     title: 'Lint message template',
-    loadComponent: () => import('./examples/lint-message-template').then((m) => m.LintMessageTemplate),
+    loadComponent: () =>
+      import('./examples/lint-message-template').then((m) => m.LintMessageTemplate),
   },
   {
     path: 'completion-info-box',
@@ -25,7 +26,8 @@ export const routes: Routes = [
   {
     path: 'completion-row-content',
     title: 'Completion row content',
-    loadComponent: () => import('./examples/completion-row-content').then((m) => m.CompletionRowContent),
+    loadComponent: () =>
+      import('./examples/completion-row-content').then((m) => m.CompletionRowContent),
   },
   {
     path: 'fold-placeholder',
@@ -35,17 +37,20 @@ export const routes: Routes = [
   {
     path: 'runtime-language-switch',
     title: 'Runtime language switch',
-    loadComponent: () => import('./examples/runtime-language-switch').then((m) => m.RuntimeLanguageSwitch),
+    loadComponent: () =>
+      import('./examples/runtime-language-switch').then((m) => m.RuntimeLanguageSwitch),
   },
   {
     path: 'unified-diff-chunk-controls',
     title: 'Unified diff with own chunk controls',
-    loadComponent: () => import('./examples/unified-diff-chunk-controls').then((m) => m.UnifiedDiffChunkControls),
+    loadComponent: () =>
+      import('./examples/unified-diff-chunk-controls').then((m) => m.UnifiedDiffChunkControls),
   },
   {
     path: 'split-diff-revert-controls',
     title: 'Split diff with revert controls',
-    loadComponent: () => import('./examples/split-diff-revert-controls').then((m) => m.SplitDiffRevertControls),
+    loadComponent: () =>
+      import('./examples/split-diff-revert-controls').then((m) => m.SplitDiffRevertControls),
   },
   { path: '**', redirectTo: 'signal-forms-field' },
 ];

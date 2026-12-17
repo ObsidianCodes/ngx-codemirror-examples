@@ -1,3 +1,12 @@
-/* You can add global styles to this file, and also import other style files */
-
 @import 'tailwindcss';
+
+ngx-code-mirror-editor,
+ngx-code-mirror-field,
+ngx-code-mirror-unified-diff-editor,
+ngx-code-mirror-split-diff-editor {
+  @apply my-4 block overflow-hidden rounded border border-slate-300 text-sm;
+}
+
+@utility btn {
+  @apply cursor-pointer rounded border border-slate-300 bg-white px-3 py-1 text-sm text-slate-900 hover:bg-slate-100 disabled:cursor-default disabled:opacity-40;
+}

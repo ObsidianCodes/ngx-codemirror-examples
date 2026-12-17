@@ -1,0 +1,67 @@
+name: Deploy playground
+
+# Publishes examples/playground to GitHub Pages. The docs landing page shows it in an iframe.
+# Pull requests build it and do not deploy.
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - 'examples/playground/**'
+      - 'pnpm-lock.yaml'
+      - '.github/workflows/playground.yml'
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'examples/playground/**'
+      - 'pnpm-lock.yaml'
+      - '.github/workflows/playground.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+        with:
+          run_install: false
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: 'pnpm'
+
+      - run: pnpm install --frozen-lockfile
+
+      # Project pages live under /<repo>/.
+      - run: pnpm --filter playground build --base-href /ngx-codemirror-examples/
+
+      - uses: actions/upload-pages-artifact@v5
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: examples/playground/dist/playground/browser
+
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v5
+        id: deployment
